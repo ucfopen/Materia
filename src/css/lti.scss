@@ -1427,7 +1427,14 @@ html {
 			}
 		}
 
-
+		&.widget {
+			#app {
+				.container.general {
+					padding-top: 1.5em;
+					text-align: center;
+				}
+			}
+		}
 	}
 
 	#error-container {

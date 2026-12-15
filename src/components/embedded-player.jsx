@@ -36,6 +36,10 @@ const EmbeddedPlayer = ({ instanceId }) => {
 		return () => window.removeEventListener('materia-embedded-auth-error', onAuthError)
 	}, [])
 
+	useEffect(() => {
+		if (screen === 'loading') startPlay()
+	},[screen])
+
 	if (error) {
 		return (
 			<section className="container general" role="alert">
@@ -46,9 +50,11 @@ const EmbeddedPlayer = ({ instanceId }) => {
 			</section>
 		)
 	}
+	// fallback in case the hook doesn't trigger
 	if (screen === 'loading') {
 		return starting ? <LoadingIcon size="med" /> : (
 			<section className="container general">
+				<p>Your content is ready to play. Select <strong>Play Widget</strong> below to get started.</p>
 				<button className="action_button" onClick={startPlay}>Play Widget</button>
 			</section>
 		)
